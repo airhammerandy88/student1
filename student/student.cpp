@@ -98,12 +98,12 @@ void Student::SetNumDaysToCompleteCourse(vector<int> daysInCourse)
         cout << "\t" << left << setw(11) << "First Name: " << setw(5) << firstName;
         cout << "\t" << left << setw(10) << "Last Name: " << setw(8) << lastName;
         cout << "\t" << left << setw(6) << "Email: " << setw(22) << emailAddress;
-        cout << "\t" << left << setw(3) << "Age: " << setw(2) << age << "\t";
-        cout << "\t" << left << setw(16) << "Days in Course: " << "{";
+        cout << "\t" << left << setw(3) << "Age: " << setw(2) << age ;
+        cout << " \t" << left << setw(16) << "Days in Course: " << "{";
         for (int i = 0; i < numDaysToCompleteCourse.size(); ++i) {
 
-            cout << setw(2) << numDaysToCompleteCourse.at(i) << ",";// comma needs to be dealt with
-  
+            cout << setw(2) << numDaysToCompleteCourse.at(i);// comma needs to be dealt with
+            if (numDaysToCompleteCourse.at(i) != numDaysToCompleteCourse.at(2)) {cout << ", "; }
 
         }
         cout << "}";
