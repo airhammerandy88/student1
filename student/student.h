@@ -14,8 +14,7 @@ private:
 	string lastName;
 	string emailAddress;
 	int age = 0;
-
-	int numDaysToCompleteCourse[5];
+	vector<int> numDaysToCompleteCourse; 
 	DegreeProgram degreeProgram = NETWORK;
 
 
@@ -24,14 +23,14 @@ private:
 public:
 
 	Student();
-	Student(string sId, string fName, string lName, string eAddress, int s_age, int daysInCourse[3], DegreeProgram dProgram);//string studentId, string firstName, string lastName, string emailAddress, int age, int dayInCourse[], DegreeProgram degreeProgram);
+	Student(string sId, string fName, string lName, string eAddress, int s_age, vector<int> daysInCourse, DegreeProgram dProgram);
 
 	string GetStudentId() const;
 	string GetFirstName() const;
 	string GetLastName() const;
 	string GetEmailAddress() const;
 	int GetAge() const;
-	int GetNumDaysToCompleteCourse();
+	vector<int> GetNumDaysToCompleteCourse() const ;
 	DegreeProgram GetDegreeProgram();
 
 	void SetStudentID(string studentId);
@@ -40,7 +39,7 @@ public:
 	void SetEmailAddres(string emailAddress);
 	void SetAge(int age);
 
-	//void SetNumDaysToCompleteCourse[5]();
+	void SetNumDaysToCompleteCourse( vector<int> daysInCourse);
 
 
 

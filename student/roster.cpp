@@ -1,6 +1,6 @@
 #include "roster.h"
-#include "Student.h"
-#include "degree.h"
+
+
 
 
 
@@ -14,7 +14,7 @@ Roster::Roster()
 
 Roster::~Roster()
 {
-	// for loop classRosterArray nullptr each i
+	classRosterArray.clear();
 
 }
 
@@ -74,9 +74,14 @@ void Roster::parse(string studentData) //pulls from main studentdata array
 
 void Roster::add(string studentId, string firstName, string lastName, string emailAddress, int age, int daysInCourse1, int daysInCourse2, int daysInCourse3, DegreeProgram degreeProgram) //add degree
 {
-	int* daysInCourse = new int[3] {daysInCourse1, daysInCourse2, daysInCourse3};
-	classRosterArray.push_back(new Student(studentId, firstName, lastName, emailAddress, age, daysInCourse, degreeProgram));
-
+	vector<int> daysInCourse;
+	{
+	daysInCourse.push_back(daysInCourse1); 
+	daysInCourse.push_back(daysInCourse2); 
+	daysInCourse.push_back(daysInCourse3);
+	}
+	classRosterArray.push_back(new Student(studentId, firstName, lastName, emailAddress, age, daysInCourse, degreeProgram));//no overload to convert all arg types
+	
 }
 
 void Roster::remove(string studentId)
@@ -110,13 +115,11 @@ void Roster::printAverageDaysInCourse(string studentId)
 {
 	cout << "Average Days in Course" << endl;
 	for (int i = 0; i < classRosterArray.size(); ++i) {
-		cout << classRosterArray[i]->Student::GetStudentId() << ": " << classRosterArray[i]->Student::GetNumDaysToCompleteCourse() << endl;
-		//need to figure out how to get non pointer and real data, i have a sinking feeling numDaysTocompleteCourse isnt linked to daysInCourse
-
-
-
-
-	}
+		vector<int> temparr = classRosterArray.at(i)->Student::GetNumDaysToCompleteCourse();
+		cout << classRosterArray[i]->Student::GetStudentId() << ": " << ((temparr.at(0) + temparr.at(1) + temparr.at(2))/3) << endl;
+		
+		}
+				
 }
 
 void Roster::printInvaildEmails()

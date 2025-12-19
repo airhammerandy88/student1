@@ -8,7 +8,6 @@ class Roster {
 private:
 	Student s;
 	vector<Student*> classRosterArray;
-	int counter = 0;
 	int i = 0;
 
 public:

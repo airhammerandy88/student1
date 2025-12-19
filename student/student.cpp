@@ -13,14 +13,14 @@ Student::Student()
 {
 }
 
-Student::Student(string sId, string fName, string lName, string eAddress, int s_age, int daysInCourse[3], DegreeProgram dProgram)// need completed
+Student::Student(string sId, string fName, string lName, string eAddress, int s_age, vector<int> daysInCourse, DegreeProgram dProgram)// was int *daysIncourse
 {
     this->studentId = sId;
     this->firstName = fName;
     this->lastName = lName;
     this->emailAddress = eAddress;
     this->age = s_age;
-    this->numDaysToCompleteCourse[3] = daysInCourse[3];
+    this->numDaysToCompleteCourse = daysInCourse;//binary '=': no operator found which takes a right-hand operand of type 'int' (or there is no acceptable conversion)
     this->degreeProgram = dProgram;
 }
 
@@ -49,9 +49,10 @@ int Student::GetAge() const
     return age;
 }
 
-int Student::GetNumDaysToCompleteCourse()
+vector<int> Student::GetNumDaysToCompleteCourse() const
 {
-    return numDaysToCompleteCourse[3];
+    return numDaysToCompleteCourse; //caused a error when changed to vector
+    
 }
 
 DegreeProgram Student::GetDegreeProgram()
@@ -85,22 +86,35 @@ void Student::SetAge(int aGe)
     age = aGe;
 }
 
-void Student::Print() const
+void Student::SetNumDaysToCompleteCourse(vector<int> daysInCourse)
 {
-
-    cout << left << setw(2) << studentId;
-    cout << " \t " << left << setw(11) << "First Name: " << setw(5) << firstName;
-    cout << " \t " << left << setw(10) << "Last Name: " << setw(8) << lastName;
-    cout << " \t " << left << setw(6) << "Email: " << setw(22) << emailAddress;
-    cout << " \t " << left << setw(3) << "Age: " << setw(2) << age;
-    cout << " \t " << left << setw(15) << "Days in Course: " << setw(12) << numDaysToCompleteCourse; // conflicting data for Days in course and need to find out how to display right days
-    if (degreeProgram == 0) {
-        cout << " \t " << left << setw(15) << "Degree Program: " << setw(8) << "Security" << endl;
-    }
-    else if (degreeProgram == 1) {
-        cout << " \t " << left << setw(15) << "Degree Program: " << setw(7) << "Network" << endl;
-    }
-    else if (degreeProgram == 2) {
-        cout << " \t " << left << setw(15) << "Degree Program: " << setw(8) << "Software" << endl;
-    }
+    numDaysToCompleteCourse = daysInCourse; //cause error when changed to vector
 }
+
+    void Student::Print() const
+    {
+
+        cout << left << setw(2) << studentId;
+        cout << "\t" << left << setw(11) << "First Name: " << setw(5) << firstName;
+        cout << "\t" << left << setw(10) << "Last Name: " << setw(8) << lastName;
+        cout << "\t" << left << setw(6) << "Email: " << setw(22) << emailAddress;
+        cout << "\t" << left << setw(3) << "Age: " << setw(2) << age << "\t";
+        cout << "\t" << left << setw(16) << "Days in Course: " << "{";
+        for (int i = 0; i < numDaysToCompleteCourse.size(); ++i) {
+
+            cout << setw(2) << numDaysToCompleteCourse.at(i) << ",";// comma needs to be dealt with
+  
+
+        }
+        cout << "}";
+
+        if (degreeProgram == 0) {
+            cout << " \t " << left << setw(15) << "Degree Program: " << setw(8) << "Security" << endl;
+        }
+        else if (degreeProgram == 1) {
+            cout << " \t " << left << setw(15) << "Degree Program: " << setw(7) << "Network" << endl;
+        }
+        else if (degreeProgram == 2) {
+            cout << " \t " << left << setw(15) << "Degree Program: " << setw(8) << "Software" << endl;
+        }
+    }
