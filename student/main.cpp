@@ -27,15 +27,14 @@ int main() {
 	roster.printAll();
 	roster.printInvaildEmails();
 
-	//loop through rosterarray and for each elememt
-	roster.printAverageDaysInCourse(Nstudent.GetStudentId());//need to build, loop
+	
+	roster.printAverageDaysInCourse(Nstudent.GetStudentId());
 
 	roster.printBydegreeProgram(SOFTWARE);
 	roster.remove("A3");
 	roster.printAll();
 	roster.remove("A3");
-	// expected the above line should print a message saying such a student with this id isnt found
-
+	
 
 
 

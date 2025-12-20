@@ -88,7 +88,12 @@ void Student::SetAge(int aGe)
 
 void Student::SetNumDaysToCompleteCourse(vector<int> daysInCourse)
 {
-    numDaysToCompleteCourse = daysInCourse; //cause error when changed to vector
+    numDaysToCompleteCourse = daysInCourse; 
+}
+
+void Student::SetDegreeProgram(DegreeProgram dProgram)
+{
+    degreeProgram = dProgram;
 }
 
     void Student::Print() const
@@ -102,7 +107,7 @@ void Student::SetNumDaysToCompleteCourse(vector<int> daysInCourse)
         cout << " \t" << left << setw(16) << "Days in Course: " << "{";
         for (int i = 0; i < numDaysToCompleteCourse.size(); ++i) {
 
-            cout << setw(2) << numDaysToCompleteCourse.at(i);// comma needs to be dealt with
+            cout << setw(2) << numDaysToCompleteCourse.at(i);
             if (numDaysToCompleteCourse.at(i) != numDaysToCompleteCourse.at(2)) {cout << ", "; }
 
         }

@@ -40,7 +40,7 @@ public:
 	void SetAge(int age);
 
 	void SetNumDaysToCompleteCourse( vector<int> daysInCourse);
-
+	void SetDegreeProgram(DegreeProgram dProgram);
 
 
 	void Print() const;

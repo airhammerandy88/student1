@@ -116,7 +116,7 @@ void Roster::printAverageDaysInCourse(string studentId)
 	cout << "Average Days in Course" << endl;
 	for (int i = 0; i < classRosterArray.size(); ++i) {
 		vector<int> temparr = classRosterArray.at(i)->Student::GetNumDaysToCompleteCourse();
-		cout << classRosterArray[i]->Student::GetStudentId() << ": " << ((temparr.at(0) + temparr.at(1) + temparr.at(2))/3) << endl;
+		cout << classRosterArray[i]->Student::GetStudentId() << ": " << (((temparr.at(0) + temparr.at(1) + temparr.at(2))*1.0)/3) << endl;
 		
 		}
 				
