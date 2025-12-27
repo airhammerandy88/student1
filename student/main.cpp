@@ -10,7 +10,7 @@ int main() {
 								   "A4,Erin,Black,Erin.black@comcast.net,22,50,58,40,SECURITY",
 									"A5,Andy,Jones,ajone355@wgu.edu,37,30,35,40,SOFTWARE" };
 
-	Roster roster; //need to change to something relevent
+	Roster roster; 
 	Student Nstudent;
 
 	cout << "C867: Scripting and Programming, C++" << endl;
@@ -37,6 +37,6 @@ int main() {
 	
 
 
-
+	roster.~Roster();
 
 }
